@@ -1,0 +1,54 @@
+# @name login
+POST http://localhost:3000/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+###
+
+# Listar comunicados
+GET http://localhost:3000/comunicados HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+
+###
+
+# Criar comunicado
+POST http://localhost:3000/comunicados HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "titulo": "Comunicado de teste",
+  "nota": "Esta é uma nota de teste.",
+  "data": "2026-01-16",
+  "habilitado": true
+}
+
+###
+
+# Obter comunicado por id (troque 1 pelo id retornado ao criar)
+GET http://localhost:3000/comunicados/1 HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+
+###
+
+# Atualizar comunicado
+PUT http://localhost:3000/comunicados/1 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "titulo": "Comunicado atualizado",
+  "nota": "Nota atualizada.",
+  "data": "2026-01-16",
+  "habilitado": false
+}
+
+###
+
+# Apagar comunicado
+DELETE http://localhost:3000/comunicados/1 HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
